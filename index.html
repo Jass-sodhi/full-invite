@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html><head><meta content="Jaspreet &amp; Himanshi’s Wedding" property="og:title"/><meta content="You are warmly invited · 7 &amp; 8 February 2027 · Ludhiana" property="og:description"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:0px;padding-top:env(safe-area-inset-top,0px);padding-bottom:0px;padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:0px;scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-</style><meta content="Jaspreet and Himanshi wedding invitation, February 2027." name="description"/><meta content="#7a1f2b" name="theme-color"/></head><body>
+</style><meta content="Jaspreet and Himanshi wedding invitation, February 2027." name="description"/><meta content="#7a1f2b" name="theme-color"/><style>#form .rsvp-extra{display:grid;gap:9px}#form .rsvp-extra input{width:100%;max-width:100%;box-sizing:border-box}#form #accom-details textarea{width:100%;box-sizing:border-box;min-height:88px}#form #accom-group{min-width:0}</style></head><body>
 <title>Jaspreet &amp; Himanshi's wedding</title>
 <meta content="A Punjabi wedding invitation website for Himanshi and Jaspreet. Open the envelope, hear the song, watch the countdown, read the family names, get directions for the Sangeet, Anand Karaj and lunch in Ludhiana, and send an RSVP to the families by WhatsApp. Cream, maroon and gold. Also called a digital shaadi card." name="claude:search"/>
 <meta content="cover" name="claude:viewport-fit-sides"/>
@@ -366,7 +366,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
 <label for="name">Your name</label>
 <input aria-describedby="name-err" autocomplete="name" id="name" placeholder="e.g. Simran Kaur" type="text"/>
 <p class="err" hidden="" id="name-err" role="alert">Please add your name so the families know who is replying.</p>
-</div>
+</div><div class="rsvp-extra"><label for="phone">Contact number <span aria-hidden="true">*</span></label><input aria-describedby="phone-err" autocomplete="tel" id="phone" inputmode="tel" placeholder="e.g. +91 98144 42220" type="tel"/><p class="err" hidden="" id="phone-err" role="alert">Please enter your contact number.</p><label for="email">Email address (optional)</label><input autocomplete="email" id="email" placeholder="you@example.com" type="email"/></div>
 <fieldset>
 <legend>Your reply</legend>
 <div class="seg">
@@ -391,7 +391,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
 <label class="chk"><input checked="" name="ev" type="checkbox" value="Lunch at Antilla Inn (8 Feb)"/><span>Lunch at Antilla Inn<small>Monday 8 Feb · after the ceremony</small></span></label>
 </div>
 </fieldset>
-</div>
+<fieldset id="accom-group"><legend>Accommodation required?</legend><div class="seg"><input checked="" id="accom-n" name="accom" type="radio" value="no"/><label for="accom-n">No</label><input id="accom-y" name="accom" type="radio" value="yes"/><label for="accom-y">Yes</label></div><div id="accom-details" style="display:none;margin-top:14px"><label for="accom-request">Accommodation requests (optional)</label><textarea id="accom-request" placeholder="Number of rooms, dates, accessibility needs, or any other requests"></textarea></div></fieldset></div>
 <div>
 <label for="wish">A blessing for the couple (optional)</label>
 <textarea id="wish" placeholder="Write a few words for Jaspreet &amp; Himanshi"></textarea>
@@ -405,7 +405,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
 <button class="btn" id="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>Copy message</button>
 </div>
 <p class="sent" id="sent" role="status"></p>
-<p class="note">WhatsApp opens with your message ready for Sodhi’s &amp; Tuteja’s. Just tap send.</p>
+<p class="note">Select RSVP to submit your response. For questions, use the WhatsApp contacts on the last page.</p>
 </form>
 </section>
 <!-- Closing -->
@@ -517,12 +517,21 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
     } else {
       t += 'We are so sorry, we will not be able to attend Jaspreet & Himanshi’s wedding celebrations, but we send you all our love and blessings.';
     }
+    var phone = $('#phone').value.trim(), email = $('#email').value.trim();
+    if(phone) t += '\nContact: ' + phone;
+    if(email) t += '\nEmail: ' + email;
+    if(att==='yes') {
+      var needStay = $('#accom-y').checked;
+      t += '\nAccommodation required: ' + (needStay ? 'Yes' : 'No');
+      if(needStay && $('#accom-request').value.trim()) t += '\nAccommodation requests: ' + $('#accom-request').value.trim();
+    }
     if(wish.value.trim()) t += '\n\n“' + wish.value.trim() + '”';
     return t;
   }
   function refresh(){
     var yes = $('#att-y').checked;
     $('#yes-only').style.display = yes ? 'grid' : 'none';
+    $('#accom-details').style.display = yes && $('#accom-y').checked ? 'block' : 'none';
     gOut.textContent = guests;
     var m = msg(); prev.value = m;
     wa.href = 'https://wa.me/919814442220?text=' + encodeURIComponent(m);
@@ -535,6 +544,13 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
     if(nameEl.value.trim()) { $('#name-err').hidden = true; return false; }
     $('#name-err').hidden = false; nameEl.focus(); return true;
   }
+  function needPhone(){
+    var v = $('#phone').value.trim();
+    var bad = v.replace(/[^0-9]/g,'').length < 7;
+    $('#phone-err').hidden = !bad;
+    if(bad) $('#phone').focus();
+    return bad;
+  }
   var sentT;
   function said(t){ var s=$('#sent'); s.textContent=t; clearTimeout(sentT); sentT=setTimeout(function(){s.textContent='';},6000); }
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwKVRRp8YchI14pmCqE8Dq0vqB0sN3bDTddjJH-Jq69v9vDZ-ExWHMGnhcX0N0gDO8W/exec'; /* Apps Script web app link */
@@ -543,7 +559,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
     if(!SHEET_URL) return;
     var yes = $('#att-y').checked;
     var row = { name: nameEl.value.trim(), reply: yes ? 'Attending' : 'Not attending', guests: yes ? guests : 0,
-      events: yes ? $$('input[name=ev]:checked').map(function(c){return c.value;}).join(', ') : '', blessing: wish.value.trim() };
+      events: yes ? $$('input[name=ev]:checked').map(function(c){return c.value;}).join(', ') : '', blessing: wish.value.trim(), phone: $('#phone').value.trim(), email: $('#email').value.trim(), accommodation: yes ? ($('#accom-y').checked ? 'Yes' : 'No') : 'Not applicable', accommodationRequests: yes && $('#accom-y').checked ? $('#accom-request').value.trim() : '' };
     var key = JSON.stringify(row); if(key === lastRow) return; lastRow = key;
     var fr = document.getElementById('sheetbox');
     if(!fr){ fr = document.createElement('iframe'); fr.name = fr.id = 'sheetbox'; fr.style.display = 'none'; document.body.appendChild(fr); }
@@ -552,7 +568,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
     document.body.appendChild(f); f.submit(); document.body.removeChild(f);
   }
   wa.addEventListener('click', function(e){
-    if(needName()){ e.preventDefault(); return; }
+    if(needName() || needPhone()){ e.preventDefault(); return; }
     toSheet(); said('RSVP submitted for processing. Please check with the hosts if you need confirmation.'); if(!reduce) burst(window.innerWidth/2, window.innerHeight*0.6, 30);
   });
   $('#copy').addEventListener('click', function(){
