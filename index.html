@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html><head><meta content="Jaspreet &amp; Himanshi’s Wedding" property="og:title"/><meta content="You are warmly invited · 7 &amp; 8 February 2027 · Ludhiana" property="og:description"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:0px;padding-top:env(safe-area-inset-top,0px);padding-bottom:0px;padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:0px;scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 </style><meta content="Jaspreet and Himanshi wedding invitation, February 2027." name="description"/><meta content="#7a1f2b" name="theme-color"/></head><body>
 <title>Jaspreet &amp; Himanshi's wedding</title>
@@ -400,7 +401,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
 <textarea aria-live="polite" class="preview" id="preview" readonly=""></textarea>
 </div>
 <div class="btns" style="margin-top:0">
-<a class="btn solid" href="https://wa.me/919814442220?text=Sat%20Sri%20Akal!%20We%20will%20be%20attending%20Jaspreet%20%26%20Himanshi%E2%80%99s%20wedding." id="wa" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"></path></svg>Send on WhatsApp</a>
+<button class="btn solid" id="wa" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"></path></svg>RSVP</button>
 <button class="btn" id="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>Copy message</button>
 </div>
 <p class="sent" id="sent" role="status"></p>
@@ -417,7 +418,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
 <p class="l">Thank you for your love and blessings.</p>
 <p class="l">We would love to see you there!</p>
 <div class="rsvpc"><p class="eyebrow">RSVP</p><p class="fams">SODHI’S &amp; TUTEJA’S</p>
-<div class="btns"><a class="btn solid" href="tel:+919814442220">☎ 98144 42220</a><a class="btn solid" href="tel:+919914142220">☎ 99141 42220</a></div></div>
+<div class="btns"><a class="btn solid" href="https://wa.me/919814442220?text=Sat%20Sri%20Akal%21%20I%20am%20contacting%20you%20about%20the%20wedding%20RSVP." rel="noopener" target="_blank">WhatsApp RSVP: 9814442220</a><a class="btn solid" href="https://wa.me/919914142220?text=Sat%20Sri%20Akal%21%20I%20am%20contacting%20you%20about%20the%20wedding%20RSVP." rel="noopener" target="_blank">WhatsApp RSVP: 9914142220</a></div></div>
 <p style="margin:26px 0 0"><button class="btn replay" id="replay" type="button">Open the envelope again</button></p>
 </div>
 </section>
@@ -536,7 +537,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
   }
   var sentT;
   function said(t){ var s=$('#sent'); s.textContent=t; clearTimeout(sentT); sentT=setTimeout(function(){s.textContent='';},6000); }
-  var SHEET_URL = ''; /* Apps Script web app link */
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwKVRRp8YchI14pmCqE8Dq0vqB0sN3bDTddjJH-Jq69v9vDZ-ExWHMGnhcX0N0gDO8W/exec'; /* Apps Script web app link */
   var lastRow = '';
   function toSheet(){
     if(!SHEET_URL) return;
@@ -552,7 +553,7 @@ canvas#petals{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;he
   }
   wa.addEventListener('click', function(e){
     if(needName()){ e.preventDefault(); return; }
-    toSheet(); said('WhatsApp is opening in a new tab. Thank you!'); if(!reduce) burst(window.innerWidth/2, window.innerHeight*0.6, 30);
+    toSheet(); said('RSVP submitted for processing. Please check with the hosts if you need confirmation.'); if(!reduce) burst(window.innerWidth/2, window.innerHeight*0.6, 30);
   });
   $('#copy').addEventListener('click', function(){
     if(needName()) return;
